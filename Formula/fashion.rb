@@ -1,8 +1,8 @@
 class Fashion < Formula
   desc "Cryptographic and fuzzy hash digests for macOS binary triage"
   homepage "https://codeberg.org/melomac/fashion"
-  url "https://codeberg.org/melomac/fashion/releases/download/v1.8.1/fashion.zip"
-  sha256 "1c47c58d57f70c483ed1269e8fabb0f8d59d2c41d8891230d0f39bb28d45837d"
+  url "https://codeberg.org/melomac/fashion/releases/download/v1.8.2/fashion.zip"
+  sha256 "d06097b9eaca38f3f65644f805ff4d3222cb82fb9d1d0d6a93578d5652cc6a88"
   license "GPL-3.0-or-later"
 
   livecheck do
