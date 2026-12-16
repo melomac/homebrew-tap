@@ -1,3 +1,14 @@
+# Homebrew accepts `conflicts_with cask:` in a formula, but does not enforce it.
+class ScriptDecompilerCaskRequirement < Requirement
+  fatal true
+
+  satisfy(build_env: false) { !(HOMEBREW_PREFIX/"Caskroom/script-decompiler").exist? }
+
+  def message
+    "The script-decompiler cask conflicts with this formula. Run `brew uninstall --cask script-decompiler` first."
+  end
+end
+
 class Osatool < Formula
   desc "Decompiler and disassembler for compiled AppleScript, also run-only"
   homepage "https://codeberg.org/melomac/osatool"
@@ -17,6 +28,7 @@ class Osatool < Formula
   end
 
   depends_on :macos
+  depends_on ScriptDecompilerCaskRequirement
 
   def install
     if build.head?

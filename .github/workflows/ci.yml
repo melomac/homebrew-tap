@@ -51,3 +51,38 @@ jobs:
 
       - name: brew test
         run: brew test $FORMULAE
+
+  # Casks get their own runners: a cask and a formula of this tap can conflict.
+  casks:
+    name: ${{ matrix.runner }} (casks)
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - macos-26
+          - xcode-27
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - name: Set up Homebrew
+        id: homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: List casks
+        env:
+          TAP: ${{ steps.homebrew.outputs.tap-name }}
+        run: |
+          brew config
+          casks=$(brew tap-info --json "$TAP" | jq -r '.[].cask_tokens | join(" ")')
+          if [[ -z "$casks" ]]; then
+            echo "::error::No casks found in $TAP"
+            exit 1
+          fi
+          echo "CASKS=$casks" >> "$GITHUB_ENV"
+
+      - name: brew install
+        run: brew install --cask $CASKS
