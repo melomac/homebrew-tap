@@ -12,8 +12,8 @@ end
 class Osatool < Formula
   desc "Decompiler and disassembler for compiled AppleScript, also run-only"
   homepage "https://codeberg.org/melomac/osatool"
-  url "https://codeberg.org/melomac/osatool/releases/download/v1.3.1/osatool.zip"
-  sha256 "890dbc2651e351ebf9bb5ee25b3d07f36b9d0fa65f59f695e7207022ee553bfd"
+  url "https://codeberg.org/melomac/osatool/releases/download/v1.3.2/osatool.zip"
+  sha256 "f9fd39c8de00f84b2f777ded629a6e14bfe3a38747f202e24a9140d8aea47d25"
   license "GPL-3.0-or-later"
 
   livecheck do
