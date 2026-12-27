@@ -1,6 +1,6 @@
 cask "script-decompiler" do
-  version "1.3.1"
-  sha256 "baf96f14b083768650ef96341ba2421bc94ee167da842b6b8d588de1556b6ce3"
+  version "1.3.2"
+  sha256 "ff9b99767c86df55d3ed9e2773249ab308c4038af708e06679fcc560b14fc633"
 
   url "https://melomac.com/downloads/ScriptDecompiler-#{version}.zip"
   name "Script Decompiler"
