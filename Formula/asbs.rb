@@ -1,8 +1,8 @@
 class Asbs < Formula
   desc "Look up domains or URLs with the Safe Browsing service of macOS"
   homepage "https://codeberg.org/melomac/safebrowsing"
-  url "https://codeberg.org/melomac/safebrowsing/releases/download/v1.2.0/asbs.zip"
-  sha256 "e71d4ac494e3480091edd5732d4c3bd8e287a075ecd5ed7118e2b75f0eb9dd0a"
+  url "https://codeberg.org/melomac/safebrowsing/releases/download/v1.2.1/asbs.zip"
+  sha256 "e85290fda9fb1f8ba095b5cac4a1777891a329efa981d696d8dbd5fb2519eca8"
   license "GPL-3.0-or-later"
 
   livecheck do
